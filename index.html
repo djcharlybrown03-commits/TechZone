@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechZone - Tu tienda de informática</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- MENÚ NAVEGACIÓN -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">TechZone</div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="activo">Inicio</a></li>
+        <li><a href="views/galeria.html">Galería</a></li>
+        <li><a href="views/presupuesto.html">Presupuesto</a></li>
+        <li><a href="views/contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SECCIÓN BIENVENIDA -->
+    <section class="bienvenida">
+      <h1 class="titulo-bienvenida">¡Bienvenido a <span class="resaltado">TechZone</span>!</h1>
+      <p class="parrafo-bienvenida">
+        Descubre nuestra tienda especializada en tecnología: portátiles, móviles, periféricos, componentes y mucho más. 
+        Productos de calidad con atención personalizada y los mejores precios del mercado.
+      </p>
+      <img src="imagen/img.foto6.jpg" alt="Portada TechZone" class="imagen-destacada" width="1200" height="600">
+    </section>
+
+    <!-- SECCIÓN SERVICIOS -->
+    <section class="servicios">
+      <h2 class="centrado">¿Qué ofrecemos?</h2>
+      <ul class="lista-servicios">
+        <li>Venta de portátiles, móviles y accesorios</li>
+        <li>Montaje de equipos a medida</li>
+        <li>Reparación técnica y mantenimiento</li>
+        <li>Asesoramiento personalizado</li>
+        <li>Envíos a toda España</li>
+      </ul>
+    </section>
+
+    <!-- SECCIÓN QUIÉNES SOMOS -->
+    <section class="quienes-somos">
+      <h2 class="centrado">¿Quiénes somos?</h2>
+      <p class="texto-quienes-somos">
+        En <strong>TechZone</strong> somos apasionados de la tecnología. Nuestro equipo está formado por técnicos e informáticos con más de 10 años de experiencia en el sector. 
+        Nos dedicamos a ayudarte a elegir el mejor equipo, resolver tus dudas y ofrecerte una experiencia de compra excelente.
+      </p>
+    </section>
+
+    <!-- SECCIÓN NOTICIAS -->
+    <section class="noticias">
+      <h2 class="centrado">Últimas noticias</h2>
+      <div id="contenedor-noticias" class="contenedor-noticias">
+        <!-- Noticias cargadas con AJAX desde noticias.json -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="redes-sociales">
+      <a href="#facebook">Facebook</a> | <a href="#instagram">Instagram</a>
+    </div>
+    <p>© 2025 TechZone - Todos los derechos reservados</p>
+    <p>Dirección ficticia · Política de privacidad</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+</body>
+</html>

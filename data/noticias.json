@@ -1,0 +1,22 @@
+{
+  "noticias": [
+    {
+      "titulo": "Nueva línea de portátiles gaming",
+      "fecha": "15 de junio, 2025",
+      "contenido": "Hemos ampliado nuestro catálogo con la nueva línea de portátiles gaming con procesadores Ryzen 9 y tarjetas gráficas RTX 4000.",
+      "imagen": "img.foto2.jpg"
+    },
+    {
+      "titulo": "Ofertas especiales en componentes",
+      "fecha": "5 de junio, 2025",
+      "contenido": "Esta semana tenemos descuentos especiales en componentes para PC: discos SSD, memorias RAM y tarjetas gráficas.",
+      "imagen": "img.foto3.jpg"
+    },
+    {
+      "titulo": "Ampliación de horario",
+      "fecha": "1 de junio, 2025",
+      "contenido": "A partir de ahora podrás visitarnos hasta las 20:00 de lunes a viernes. ¡Te esperamos!",
+      "imagen": null
+    }
+  ]
+}

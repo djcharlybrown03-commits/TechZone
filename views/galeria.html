@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Galería - TechZone</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <div class="logo">TechZone</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="galeria.html" class="activo">Galería</a></li>
+      <li><a href="presupuesto.html">Presupuesto</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1 class="titulo-seccion">Galería de Productos</h1>
+  <div class="grid-galeria" id="galeria-js">
+    <!-- JS carga dinámicamente -->
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 TechZone</p>
+</footer>
+
+<script>
+/* Galería dinámica con datos en JSON */
+const fotos = [
+  {src:"../imagen/img.foto1.jpg",alt:"PC Gamer RGB"},
+  {src:"../imagen/img.foto2.jpg",alt:"Monitor 4K"},
+  {src:"../imagen/img.foto3.jpg",alt:"Teclado Mecánico"},
+  {src:"../imagen/img.foto4.jpg",alt:"Ryzen 9"},
+  {src:"../imagen/img.foto5.jpg",alt:"TUF Gaming"},
+  {src:"../imagen/img.foto6.jpg",alt:"MSI Laptop"}
+];
+
+const galeria = document.getElementById('galeria-js');
+fotos.forEach(f=>{
+  const img=document.createElement('img');
+  img.src=f.src; img.alt=f.alt;
+  img.loading='lazy';
+  img.addEventListener('click',()=>{
+    const modal=document.createElement('div');
+    modal.className='modal';
+    modal.innerHTML=`<span class="cerrar">&times;</span><img src="${f.src}" alt="${f.alt}">`;
+    document.body.appendChild(modal);
+    modal.onclick=e=>{if(e.target===modal||e.target.classList.contains('cerrar'))modal.remove();};
+  });
+  galeria.appendChild(img);
+});
+</script>
+</body>
+</html>

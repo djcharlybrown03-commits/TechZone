@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Presupuesto - TechZone</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <style>
+    .form-step{margin-bottom:2rem;}
+    .errores{color:#d93025;font-size:0.9rem;}
+    #resultado{font-size:1.4rem;font-weight:bold;margin-top:1rem;}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="navbar">
+    <div class="logo">TechZone</div>
+    <ul class="nav-links">
+      <li><a href="../index.html">Inicio</a></li>
+      <li><a href="galeria.html">Galería</a></li>
+      <li><a href="presupuesto.html" class="activo">Presupuesto</a></li>
+      <li><a href="contacto.html">Contacto</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h1 class="titulo-seccion">Solicitud de Presupuesto</h1>
+
+  <form id="presupuestoForm" novalidate>
+    <!-- PARTE 1: DATOS DE CONTACTO -->
+    <fieldset class="form-step">
+      <legend>Datos de contacto</legend>
+
+      <label>Nombre:
+        <input type="text" id="nombre" maxlength="15" required>
+        <span class="errores"></span>
+      </label><br>
+
+      <label>Apellidos:
+        <input type="text" id="apellidos" maxlength="40" required>
+        <span class="errores"></span>
+      </label><br>
+
+      <label>Teléfono:
+        <input type="text" id="telefono" maxlength="9" required>
+        <span class="errores"></span>
+      </label><br>
+
+      <label>Correo:
+        <input type="email" id="email" required>
+        <span class="errores"></span>
+      </label>
+    </fieldset>
+
+    <!-- PARTE 2: PRESUPUESTO -->
+    <fieldset class="form-step">
+      <legend>Configura tu presupuesto</legend>
+
+      <label>Producto:
+        <select id="producto">
+          <option value="0">-- selecciona --</option>
+          <option value="1200">PC Gamer (1200 €)</option>
+          <option value="800">Laptop MSI (800 €)</option>
+          <option value="400">Monitor 4K (400 €)</option>
+        </select>
+      </label><br>
+
+      <label>Plazo (días):
+        <input type="number" id="plazo" min="1" value="1">
+        <small>Descuento 1 % por día adicional</small>
+      </label><br>
+
+      <label>Extras:</label><br>
+      <label><input type="checkbox" class="extra" value="100"> +100 € – RGB</label><br>
+      <label><input type="checkbox" class="extra" value="50"> +50 € – Mouse pad</label><br>
+
+      <div id="resultado">Total: 0 €</div>
+
+      <label><input type="checkbox" id="condiciones" required> Acepto las condiciones de privacidad</label><br>
+
+      <button type="submit">Enviar presupuesto</button>
+      <button type="reset">Resetear</button>
+    </fieldset>
+  </form>
+</main>
+
+<footer>
+  <p>© 2025 TechZone</p>
+</footer>
+
+<script>
+/* Validación en tiempo real + cálculo */
+const f = document.getElementById('presupuestoForm');
+const nombre = document.getElementById('nombre');
+const apellidos = document.getElementById('apellidos');
+const telefono = document.getElementById('telefono');
+const email = document.getElementById('email');
+const producto = document.getElementById('producto');
+const plazo = document.getElementById('plazo');
+const result = document.getElementById('resultado');
+
+const regex = {
+  nombre: /^[A-Za-záéíóúñÑ ]{1,15}$/,
+  apellidos: /^[A-Za-záéíóúñÑ ]{1,40}$/,
+  telefono: /^\d{9}$/,
+  email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+};
+
+function validar(campo, reg) {
+  const ok = reg.test(campo.value);
+  campo.nextElementSibling.textContent = ok ? '' : 'Dato inválido';
+  campo.setCustomValidity(ok ? '' : 'Dato inválido');
+}
+
+[nombre,apellidos,telefono,email].forEach(c=>{
+  c.addEventListener('input',()=>validar(c,regex[c.id]));
+});
+
+function calcular() {
+  let total = parseInt(producto.value || 0);
+  total -= total * 0.01 * (parseInt(plazo.value || 0) - 1); // 1 % descuento por día
+  document.querySelectorAll('.extra:checked').forEach(ch=> total += parseInt(ch.value));
+  result.textContent = `Total: ${Math.max(total,0).toFixed(2)} €`;
+}
+producto.addEventListener('change',calcular);
+plazo.addEventListener('input',calcular);
+document.querySelectorAll('.extra').forEach(ch=>ch.addEventListener('change',calcular));
+calcular();
+
+f.addEventListener('submit',e=>{
+  e.preventDefault();
+  alert('Presupuesto enviado. Nos pondremos en contacto.');
+});
+</script>
+</body>
+</html>

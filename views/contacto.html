@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">   <!-- 1. lang añadido -->
+<head>
+  <meta charset="UTF-8">
+  <title>Contacto - TechZone</title>   <!-- 2. title presente -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="../css/estilos.css">
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">TechZone</div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Inicio</a></li>
+        <li><a href="galeria.html">Galería</a></li>
+        <li><a href="presupuesto.html">Presupuesto</a></li>
+        <li><a href="contacto.html" class="activo">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="titulo-seccion">Contacto</h1>
+
+    <!-- Mapa sin errores -->
+    <div id="mapa" style="height:400px; width:100%; border-radius:8px;"></div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+      const TIENDA = [40.4168, -3.7038]; // Madrid
+
+      const map = L.map('mapa').setView(TIENDA, 13);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap contributors'
+      }).addTo(map);
+
+      // Marcador de la tienda
+      L.marker(TIENDA).addTo(map)
+        .bindPopup('TechZone<br>Calle Tecnología 123, Madrid')
+        .openPopup();
+
+      // Intentar obtener la ubicación del usuario
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          function(pos) {
+            const usuario = [pos.coords.latitude, pos.coords.longitude];
+            // Marcador del usuario
+            L.marker(usuario, {icon: L.icon({iconUrl: 'https://cdn-icons-png.flaticon.com/512/64/64113.png', iconSize: [32,32]})})
+              .addTo(map)
+              .bindPopup('Tu ubicación')
+              .openPopup();
+
+            // Ajustar el mapa para mostrar ambos puntos
+            const group = L.featureGroup([
+              L.marker(TIENDA),
+              L.marker(usuario)
+            ]);
+            map.fitBounds(group.getBounds(), {padding: [50, 50]});
+
+            // Solicitar ruta a OSRM
+            fetch(`https://router.project-osrm.org/route/v1/driving/${usuario[1]},${usuario[0]};${TIENDA[1]},${TIENDA[0]}?overview=full&geometries=geojson`)
+              .then(res => res.json())
+              .then(data => {
+                if (data.routes && data.routes.length) {
+                  const route = data.routes[0].geometry;
+                  L.geoJSON(route, {
+                    style: {color: '#3498db', weight: 5, opacity: 0.8}
+                  }).addTo(map);
+                }
+              });
+          },
+          function() {
+            alert('No se pudo obtener tu ubicación.');
+          }
+        );
+      } else {
+        alert('La geolocalización no está soportada en este navegador.');
+      }
+    </script>
+  </main>
+
+  <footer>
+    <div class="redes-sociales">
+      <img src="../imagen/img.foto1.jpg" alt="Foto TechZone" width="38" height="38" style="border-radius:50%; box-shadow:0 2px 8px rgba(52,152,219,0.08); margin-right:1rem;">
+      <a href="https://facebook.com" target="_blank"><img src="../imagen/img.facebook.jpg" alt="Facebook" width="33" height="33"></a>
+      <a href="https://instagram.com" target="_blank"><img src="../imagen/img.instagram.jpg" alt="Instagram" width="33" height="33"></a>
+      <a href="https://twitter.com" target="_blank"><img src="../imagen/img.twitter.jpg" alt="Twitter" width="33" height="33"></a>
+    </div>
+    <p>© 2025 TechZone – Todos los derechos reservados</p>
+  </footer>
+</body>
+</html>
